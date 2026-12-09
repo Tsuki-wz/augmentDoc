@@ -1,9 +1,11 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI 编程工具安装教程</title>
+    <meta name="description" content="Tiny Buddy API tutorial hub: installation guides for Claude Code, OpenClawd, Opencode, CC-Switch and the VS Code/Cursor plugin.">
+    <link rel="canonical" href="https://doc.augmentproxy.com/top/simple-redirect.html">
+    <title>AI Coding Tools Installation Guide</title>
     <style>
         body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; max-width: 1200px; margin: 0 auto; padding: 20px; }
         .tab-buttons { display: flex; gap: 10px; margin: 20px 0; flex-wrap: wrap; }
@@ -21,12 +23,19 @@
         h1, h2, h3 { color: #333; }
         .note { background: #fff3cd; padding: 15px; border-left: 4px solid #ffc107; margin: 15px 0; }
         .tip { background: #d1ecf1; padding: 15px; border-left: 4px solid #17a2b8; margin: 15px 0; }
+        .lang-switch { display: inline-flex; border: 1px solid #ddd; border-radius: 6px; overflow: hidden; float: right; }
+        .lang-switch button { background: white; color: #555; border: 0; padding: 6px 14px; cursor: pointer; font-size: 13px; }
+        .lang-switch button.active { background: #007bff; color: white; }
     </style>
 </head>
 <body>
+    <div class="lang-switch" role="group" aria-label="Language / 语言">
+        <button type="button" data-lang="en">EN</button>
+        <button type="button" data-lang="zh">中文</button>
+    </div>
     <h1>AI 编程工具安装教程</h1>
-    <p>内容来源：<a href="https://kissapi.ai/tutorial" target="_blank">kissapi.ai/tutorial</a></p>
-    
+    <p>内容来源：<a href="https://doc.augmentproxy.com/apitop/" target="_blank" rel="noopener">doc.augmentproxy.com/apitop</a></p>
+
     <div class="tab-buttons">
         <button class="tab-btn active" onclick="showTab('claude')">Claude Code CLI</button>
         <button class="tab-btn" onclick="showTab('openclaw')">OpenClaw</button>
@@ -37,27 +46,27 @@
 
     <div id="claude" class="tab-content active">
         <h2>Claude Code CLI</h2>
-        <p>请访问原网站查看完整教程：<a href="https://kissapi.ai/tutorial" target="_blank">https://kissapi.ai/tutorial</a></p>
+        <p>请访问原网站查看完整教程：<a href="https://doc.augmentproxy.com/apitop/" target="_blank" rel="noopener">https://doc.augmentproxy.com/apitop/</a></p>
     </div>
 
     <div id="openclaw" class="tab-content">
         <h2>OpenClaw</h2>
-        <p>请访问原网站查看完整教程：<a href="https://kissapi.ai/tutorial" target="_blank">https://kissapi.ai/tutorial</a></p>
+        <p>请访问原网站查看完整教程：<a href="https://doc.augmentproxy.com/apitop/" target="_blank" rel="noopener">https://doc.augmentproxy.com/apitop/</a></p>
     </div>
 
     <div id="ccswitch" class="tab-content">
         <h2>CC-Switch</h2>
-        <p>请访问原网站查看完整教程：<a href="https://kissapi.ai/tutorial" target="_blank">https://kissapi.ai/tutorial</a></p>
+        <p>请访问原网站查看完整教程：<a href="https://doc.augmentproxy.com/apitop/" target="_blank" rel="noopener">https://doc.augmentproxy.com/apitop/</a></p>
     </div>
 
     <div id="opencode" class="tab-content">
         <h2>Opencode</h2>
-        <p>请访问原网站查看完整教程：<a href="https://kissapi.ai/tutorial" target="_blank">https://kissapi.ai/tutorial</a></p>
+        <p>请访问原网站查看完整教程：<a href="https://doc.augmentproxy.com/apitop/" target="_blank" rel="noopener">https://doc.augmentproxy.com/apitop/</a></p>
     </div>
 
     <div id="vscode" class="tab-content">
         <h2>VS Code/Cursor 插件</h2>
-        <p>请访问原网站查看完整教程：<a href="https://kissapi.ai/tutorial" target="_blank">https://kissapi.ai/tutorial</a></p>
+        <p>请访问原网站查看完整教程：<a href="https://doc.augmentproxy.com/apitop/" target="_blank" rel="noopener">https://doc.augmentproxy.com/apitop/</a></p>
     </div>
 
     <script>
@@ -67,6 +76,57 @@
             document.getElementById(tabId).classList.add('active');
             event.target.classList.add('active');
         }
+
+        // Bilingual: English default, Chinese restored from DOM snapshot.
+        (function () {
+            'use strict';
+            var LANG_KEY = 'tb-doc-lang';
+            var CJK = /[\u3400-\u9fff]/;
+            var EN = {
+                'AI 编程工具安装教程': 'AI Coding Tools Installation Guide',
+                '内容来源：': 'Content source:',
+                '请访问原网站查看完整教程：': 'See the full tutorial at:',
+                'VS Code/Cursor 插件': 'VS Code/Cursor plugin'
+            };
+            var lang = 'en';
+            try { lang = localStorage.getItem(LANG_KEY) || 'en'; } catch (e) {}
+            if (lang !== 'en' && lang !== 'zh') lang = 'en';
+
+            var units = [];
+            var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+            while (walker.nextNode()) {
+                var node = walker.currentNode;
+                if (!node.nodeValue || !CJK.test(node.nodeValue)) continue;
+                if (node.parentElement && node.parentElement.closest('script,style,pre,code')) continue;
+                units.push({ node: node, orig: node.nodeValue, key: node.nodeValue.trim() });
+            }
+            var titleOrig = document.title;
+            var DOC_TITLE = { en: 'AI Coding Tools Installation Guide', zh: 'AI 编程工具安装教程' };
+
+            function apply() {
+                units.forEach(function (u) {
+                    var t = (lang === 'en' && EN[u.key]) ? EN[u.key] : null;
+                    if (t === null) { u.node.nodeValue = u.orig; return; }
+                    var lead = /^\s*/.exec(u.orig)[0];
+                    var tail = /\s*$/.exec(u.orig)[0];
+                    u.node.nodeValue = lead + t + tail;
+                });
+                document.title = DOC_TITLE[lang] || titleOrig;
+                document.documentElement.setAttribute('lang', lang === 'en' ? 'en' : 'zh-CN');
+                document.querySelectorAll('.lang-switch button').forEach(function (b) {
+                    b.classList.toggle('active', b.dataset.lang === lang);
+                });
+            }
+
+            document.querySelectorAll('.lang-switch button').forEach(function (b) {
+                b.addEventListener('click', function () {
+                    lang = b.dataset.lang;
+                    try { localStorage.setItem(LANG_KEY, lang); } catch (e) {}
+                    apply();
+                });
+            });
+            apply();
+        })();
     </script>
 </body>
 </html>

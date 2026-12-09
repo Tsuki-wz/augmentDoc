@@ -1,6 +1,136 @@
-# VsCode / IDEA 使用 AugmentProxy 操作手顺
-## QQ群
-**1037147027**
+# Using AugmentProxy in VSCode / IDEA — Step-by-Step Guide
+
+## Contact
+
+- Customer support QQ: **1345246221**
+- QQ group: **1127268168**
+- Email: [info@tinybuddykids.com](mailto:info@tinybuddykids.com)
+- Website / sign-up: <https://www.tinybuddykids.com/>
+
+**Prerequisite**
+- Install the official Augment plugin
+![](images/aug插件.png)
+
+## 1. VSCode Guide
+
+### 1. Open the official website
+
+Visit:
+<https://www.tinybuddykids.com/>
+![](images/aug1.png)
+
+Click **"Get Started"**.
+
+---
+
+### 2. Run the VSCode patch 🛑 Run the command as administrator
+
+Follow the instructions on the **VSCode patch page**. There are two ways to run the patch:
+
+#### Method 1 (recommended)
+
+![](images/aug3.png)
+
+1. Open **CMD**
+2. Copy the command provided under **Method 1** on the VSCode patch page
+3. Paste and run it
+
+![](images/cmd1.png)
+
+> If an error occurs during execution, use Method 2.
+
+---
+
+#### Method 2 (fallback)
+
+1. Download the patch script file:
+   - `patch_augment_windows.ps1`
+2. Open **PowerShell**
+3. Change to the directory containing the script
+4. Run the following command:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File ./patch_augment_windows.ps1
+```
+
+![](images/cmd2.png)
+
+---
+
+### 3. Restart VSCode
+
+⚠️ **After the patch finishes, you must restart VSCode for it to take effect.**
+
+---
+
+### 4. Log in to AugmentProxy
+
+1. Open the **Get Started** page on our official website
+
+![](images/aug4.png)
+
+2. Open the Augment plugin in VSCode and click sign
+
+![](images/vs1.png)
+
+3. The Aug login page pops up
+- Option 1
+  - Copy the URL directly, then jump to step 5
+   As shown:
+   ![](images/image2026.png)
+- Option 2
+  - After the login page opens, right-click the address bar to undo, then go to step 4
+
+![](images/vs2.png)
+
+
+4. Copy the link containing `http://auth.augmentcode.com/authorize`
+
+5. Enter the following to log in:
+
+- Login URL
+- Card key (卡密)
+
+![](images/vs4.png)
+
+Once logged in, everything works normally.
+
+Login succeeded
+![](images/vs5.png)
+
+Start using it:
+
+![](images/vs6.png)
+![](images/ACE.png)
+
+---
+
+## 2. IDEA Guide
+
+- **IDEA does not need the patch**
+- All other steps are **identical to VSCode**:
+  1. Open the official website and go to the Get Started page
+  2. Log in with the login URL and card key
+
+---
+
+## 3. 🛑 Important Notes
+
+- 🛑 The patch only applies to **VSCode or other VSCode-based IDEs**
+- 🛑 Run the command as administrator
+- 🛑 Make sure VSCode is closed before running the patch
+- 🛑 If PowerShell permissions are restricted, use Method 2 (Bypass mode)
+
+---
+
+# 中文说明（VsCode / IDEA 使用 AugmentProxy 操作手顺）
+
+## 联系方式
+
+- 客服 QQ：**1345246221**
+- QQ群：**1127268168**
+- 邮箱：[info@tinybuddykids.com](mailto:info@tinybuddykids.com)
+- 官网 / 注册入口：<https://www.tinybuddykids.com/>
 
 **使用前提**
 - 安装官方augment插件
@@ -11,7 +141,7 @@
 ### 1. 打开官网
 
 访问以下网址：  
-https://www.augmentproxy.com
+https://www.tinybuddykids.com/
 ![](images/aug1.png)
 
 点击 **「开始使用」**。
@@ -115,4 +245,3 @@ powershell -NoProfile -ExecutionPolicy Bypass -File ./patch_augment_windows.ps1
 - 🛑管理员身份运行命令
 - 🛑执行补丁前请确保已关闭 VSCode
 - 🛑若 PowerShell 权限受限，请使用方式二（Bypass 模式）
-

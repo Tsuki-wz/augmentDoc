@@ -6,6 +6,11 @@
 (function() {
     'use strict';
 
+    // Translate dynamically generated strings via js/i18n.js
+    function t(str) {
+        return (window.t ? window.t(str) : str);
+    }
+
     // =========================================
     // Constants
     // =========================================
@@ -71,7 +76,7 @@
         }
 
         // Update page title
-        document.title = 'AI Coding Tools Tutorial - KissAPI';
+        document.title = 'AI Coding Tools Tutorial - Tiny Buddy API';
     }
 
     // =========================================
@@ -296,14 +301,14 @@
         try {
             await navigator.clipboard.writeText(code.textContent);
             codeBlock.classList.add('copied');
-            showToast('代码已复制到剪贴板');
+            showToast(t('代码已复制到剪贴板'));
 
             setTimeout(() => {
                 codeBlock.classList.remove('copied');
             }, 2000);
         } catch (err) {
             console.error('Failed to copy:', err);
-            showToast('复制失败，请手动选择复制');
+            showToast(t('复制失败，请手动选择复制'));
         }
     }
 
